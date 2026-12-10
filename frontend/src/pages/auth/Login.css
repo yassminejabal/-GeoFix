@@ -1,0 +1,183 @@
+/* ---------- Page (background kamel) ---------- */
+.login-page {
+  position: relative;
+  min-height: 100vh;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+  background: url("../../assets/images/login-bg.jpg") 30% center / cover no-repeat;
+}
+
+/* Overlay ghmq 3la l-page kamla */
+.login-page::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(10, 30, 80, 0.55);
+}
+
+/* ---------- Carte ---------- */
+.login-card {
+  position: relative; /* bach tkon fo9 l-overlay */
+  width: 100%;
+  max-width: 920px;
+  min-height: 460px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  background: white;
+  border-radius: 20px;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.35);
+}
+
+/* ---------- Gauche ---------- */
+.login-left {
+  background-image: url("../../assets/images/login-bg.jpg");
+  background-size: cover;
+  background-position: 30% center;
+}
+
+.login-overlay {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  color: #fff;
+  padding: 24px;
+  background: linear-gradient(
+    to bottom,
+    rgba(10, 30, 80, 0.3),
+    rgba(10, 30, 80, 0.7)
+  );
+}
+
+.login-brand {
+  margin: 12px 0 8px;
+  font-size: 36px;
+  font-weight: 700;
+  color: #fff !important;
+}
+
+.login-tagline {
+  margin: 0;
+  font-size: 18px;
+  line-height: 1.4;
+  color: #fff;
+}
+
+/* ---------- Droite ---------- */
+.login-right {
+  display: flex;
+  align-items: center;
+  padding: 40px;
+}
+
+.login-form {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.login-title {
+  margin: 0;
+  font-size: 28px;
+  color: #0f2a6b;
+}
+
+.login-subtitle {
+  margin: 0 0 8px;
+  color: #3b5bb5;
+  font-size: 14px;
+}
+
+.login-field {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.login-icon {
+  position: absolute;
+  left: 14px;
+  color: #2f5bd0;
+}
+
+.login-field input {
+  width: 100%;
+  padding: 13px 44px;
+  border: 1px solid #dbe3f3;
+  border-radius: 10px;
+  font-size: 15px;
+  background: #fbfcff;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.login-field input:focus {
+  border-color: #2f5bd0;
+  box-shadow: 0 0 0 3px rgba(47, 91, 208, 0.15);
+}
+
+.login-eye {
+  position: absolute;
+  right: 12px;
+  background: none;
+  border: none;
+  color: #6b7a99;
+  cursor: pointer;
+  display: flex;
+}
+
+.login-remember {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  color: #1f2a44;
+  cursor: pointer;
+}
+
+.login-error {
+  margin: 0;
+  color: #dc2626;
+  font-size: 14px;
+}
+
+.login-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 13px;
+  background: #0a4cc2;
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 15px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.login-submit:hover {
+  background: #083ea1;
+}
+
+.login-submit:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 720px) {
+  .login-card {
+    grid-template-columns: 1fr;
+  }
+  .login-left {
+    display: none;
+  }
+}
