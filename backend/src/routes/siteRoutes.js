@@ -11,10 +11,9 @@ const {
   updateSiteValidator
 } = require("../validators/siteValidator");
 
-router.use(protect, allowRoles("client"));
+router.use(protect, allowRoles("client")); 
 
 router.get("/", siteController.getSites);
 router.post("/", siteValidator, siteController.createSite);
 router.patch("/:id", updateSiteValidator, siteController.updateSite);
-
 module.exports = router;

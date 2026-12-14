@@ -1,22 +1,14 @@
+const { getSectorStatistics } = require("../services/statisticsService");
 
-const statisticsService = require("../services/statisticsService");
-const asyncHandler = require("../utils/asyncHandler");
-
-const getSectorStatistics = asyncHandler(async (req, res) => {
-  const statistiques =
-    await statisticsService.getSectorStatistics(
+exports.getSectorStats = async (req, res, next) => {
+  try {
+    const stats = await getSectorStatistics(
       req.user._id,
-      req.query.startDate,
-      req.query.endDate
+      req.query.from,
+      req.query.to
     );
-
-  res.status(200).json({
-    status: "success",
-    results: statistiques.length,
-    data: { statistiques }
-  });
-});
-
-module.exports = {
-  getSectorStatistics
+    res.status(200).json({ status: "success", data: { stats } });
+  } catch (err) {
+    next(err);
+  }
 };
