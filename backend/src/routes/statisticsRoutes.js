@@ -10,7 +10,7 @@ router.get(
   "/secteurs",
   protect,
   allowRoles("client"),
-  statisticsController.getSectorStatistics
+  statisticsController.getSectorStats
 );
 
 module.exports = router;

@@ -4,7 +4,7 @@ const cors = require("cors");
 
 const router = require("./routes/router");
 const errorMiddleware = require("./middlewares/errorMiddleware");
-
+// const siteController = require("./controllers/siteController")
 const app = express();
 
 app.use(cors({
