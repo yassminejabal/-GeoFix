@@ -1,59 +1,53 @@
-import { useEffect, useState } from "react";
-import { Navigate, Route, Routes, useNavigate } from "react-router-dom";
-import Login from "../pages/auth/Login";
+import { Navigate, Route, Routes } from "react-router-dom";
 import Home from "../pages/Landing";
+import Login from "../pages/auth/Login";
+import CreateSitePage from "../pages/client/CreateSitePage";
+import InterventionDetailsPage from "../pages/client/InterventionDetailsPage";
+import InterventionsPage from "../pages/client/InterventionsPage";
+import CreateInterventionPage from "../pages/client/CreateInterventionPage";
+import SiteDetailsPage from "../pages/client/SiteDetailsPage";
+import SitesPage from "../pages/client/SitesPage";
+import StatisticsPage from "../pages/client/StatisticsPage";
+import TechnicianLayout from "../components/layout/TechnicianLayout";
+import MyLocationPage from "../pages/technician/MyLocationPage";
+import NearbyInterventionsPage from "../pages/technician/NearbyInterventionsPage";
+import MyMissionsPage from "../pages/technician/MyMissionsPage";
+import MissionDetailsPage from "../pages/technician/MissionDetailsPage";
 
-function Landing({ expectedRole, title }) {
-  const navigate = useNavigate();
-  const [user, setUser] = useState(null);
-  useEffect(() => {
-    const raw = sessionStorage.getItem("user") || localStorage.getItem("user");
-    const token = sessionStorage.getItem("token") || localStorage.getItem("token");
-    if (!raw || !token) {
-      navigate("/login", { replace: true });
-      return;
-    }
-
-    try {
-      const currentUser = JSON.parse(raw);
-      if (currentUser.role !== expectedRole) {
-        navigate(currentUser.role === "technicien" ? "/technician" : "/client", { replace: true });
-        return;
-      }
-      setUser(currentUser);
-    } catch {
-      sessionStorage.clear();
-      localStorage.removeItem("token");
-      localStorage.removeItem("user");
-      navigate("/login", { replace: true });
-    }
-  }, [expectedRole, navigate]);
-
-  const logout = () => {
-    sessionStorage.removeItem("token");
-    sessionStorage.removeItem("user");
-    localStorage.removeItem("token");
-    localStorage.removeItem("user");
-    navigate("/login", { replace: true });
-  };
-
-  return user ? (
-    <main style={{ maxWidth: 900, margin: "10vh auto", padding: 32, fontFamily: "system-ui" }}>
-      <h1>GeoAssist</h1>
-      <h2>{title}</h2>
-      <p>Bienvenue {user.nom}. La connexion fonctionne ; les pages des services restent à développer.</p>
-      <button onClick={logout}>Se déconnecter</button>
-    </main>
-  ) : null;
-}
+import DashboardLayout from "../components/layout/DashboardLayout";
+import RequireRole from "./RequireRole";
+import EditSitePage from "../pages/client/EditSitePage";
 
 export default function AppRouter() {
   return (
     <Routes>
       <Route path="/" element={<Home />} />
       <Route path="/login" element={<Login />} />
-      <Route path="/client" element={<Landing expectedRole="client" title="Espace client" />} />
-      <Route path="/technician" element={<Landing expectedRole="technicien" title="Espace technicien" />} />
+
+      <Route element={<RequireRole role="client" />}>
+        <Route path="/client" element={<DashboardLayout />}>
+          <Route index element={<Navigate to="sites" replace />} />
+          <Route path="sites" element={<SitesPage />} />
+          <Route path="sites/new" element={<CreateSitePage />} />
+         <Route path="sites/:id/edit" element={<EditSitePage />} />
+          <Route path="sites/:id" element={<SiteDetailsPage />} />
+          <Route path="interventions" element={<InterventionsPage />} />
+          <Route path="interventions/new" element={<CreateInterventionPage />} />
+          <Route path="interventions/:id" element={<InterventionDetailsPage />} />
+          <Route path="stats" element={<StatisticsPage />} />
+        </Route>
+      </Route>
+
+
+      <Route element={<RequireRole role="technicien" />}>
+        <Route path="/technician" element={<TechnicianLayout />}>
+          <Route index element={<MyLocationPage />} />
+          <Route path="recherche" element={<NearbyInterventionsPage />} />
+          <Route path="missions" element={<MyMissionsPage />} />
+          <Route path="missions/:id" element={<MissionDetailsPage />} />
+        </Route>
+      </Route>
+
       <Route path="*" element={<Navigate to="/login" replace />} />
     </Routes>
   );

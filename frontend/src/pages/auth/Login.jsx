@@ -5,10 +5,11 @@ import { loginUser } from "../../services/authService";
 import "./Login.css";
 
 export default function Login() {
+      // console.log("Loginog");
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [remember, setRemember] = useState(false);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
@@ -19,9 +20,8 @@ export default function Login() {
     setLoading(true);
     try {
       const data = await loginUser(email, password);
-      const storage = remember ? localStorage : sessionStorage;
-      storage.setItem("token", data.token);
-      storage.setItem("user", JSON.stringify(data.data.user));
+      localStorage.setItem("token", data.token);
+      localStorage.setItem("user", JSON.stringify(data.data.user));
 
       if (data.data.user?.role === "technicien") navigate("/technician");
       else navigate("/client");
@@ -82,15 +82,6 @@ export default function Login() {
                 {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
               </button>
             </div>
-
-            <label className="login-remember">
-              <input
-                type="checkbox"
-                checked={remember}
-                onChange={(e) => setRemember(e.target.checked)}
-              />
-              Se souvenir de moi
-            </label>
 
             {error && <p className="login-error">{error}</p>}
 
