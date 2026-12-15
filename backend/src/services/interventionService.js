@@ -8,13 +8,11 @@ const { calculateDistance } = require("../utils/geo");
 
 const getInterventions = async (user, filters = {}) => {
   const query = {};
-
   if (user.role === "client") {
     query.client = user._id;
   } else {
     query.technicien = user._id;
   }
-
   if (filters.statut) query.statut = filters.statut;
   if (filters.secteur) query.secteur = filters.secteur;
 
@@ -54,7 +52,6 @@ const createIntervention = async (clientId, data) => {
       }
     ]
   });
-
   return intervention;
 };
 
@@ -80,6 +77,7 @@ const getInterventionById = async (user, interventionId) => {
     intervention.technicien &&
     intervention.technicien._id.toString() === user._id.toString();
 
+    
   if (!isClient && !isTechnician) {
     throw new ApiError(403, "Accès refusé à cette intervention");
   }

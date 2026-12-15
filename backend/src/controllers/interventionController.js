@@ -20,7 +20,6 @@ const createIntervention = asyncHandler(async (req, res) => {
     req.user._id,
     req.body
   );
-
   res.status(201).json({
     status: "success",
     message: "Intervention créée avec succès",

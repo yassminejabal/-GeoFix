@@ -20,7 +20,6 @@ const locationSchema = new mongoose.Schema(
           }
 
           const [longitude, latitude] = coordinates;
-
           return (
             Number.isFinite(longitude) &&
             Number.isFinite(latitude) &&
@@ -93,7 +92,7 @@ const historiqueSchema = new mongoose.Schema(
     }
   }
 );
-
+// -------------------------------------------------------------------------------------
 const interventionSchema = new mongoose.Schema(
   {
     titre: {
@@ -148,7 +147,7 @@ const interventionSchema = new mongoose.Schema(
       default: "a_prendre_en_charge",
       required: true
     },
-
+// la date de tirminer la tache au change le status
     dateCloture: {
       type: Date,
       default: null
