@@ -1,0 +1,241 @@
+/* ============================================================
+   GeoFix — DashboardLayout.css
+   Navbar de l'espace client, même identité que les autres
+   pages : bleu profond, accent coucher de soleil, verre dépoli.
+   ============================================================ */
+
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.dashboard-layout {
+  --geo-navy: #0a2a6b;
+  --geo-blue: #0b4fd8;
+  --geo-blue-dark: #083a9e;
+  --geo-sky: #2f7bff;
+  --geo-sunset: #f97316;
+  --geo-sunset-2: #e11d48;
+  --geo-text: #40557a;
+  --geo-border: #d9e2f2;
+
+  min-height: 100dvh;
+  width: 100%;
+  overflow-x: clip;
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+.dashboard-layout *,
+.dashboard-layout *::before,
+.dashboard-layout *::after {
+  box-sizing: border-box;
+}
+
+/* ---------- Navbar ---------- */
+.dashboard-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  width: 100%;
+  max-width: 100%;
+  min-height: 76px;
+  padding: 12px clamp(16px, 3vw, 44px);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  flex-wrap: wrap;
+  border-bottom: 1px solid rgba(217, 226, 242, 0.85);
+  background: linear-gradient(90deg, rgba(255,255,255,0.90), rgba(255,247,240,0.86) 70%, rgba(255,237,224,0.88));
+  backdrop-filter: blur(16px) saturate(1.4);
+  -webkit-backdrop-filter: blur(16px) saturate(1.4);
+  box-shadow: 0 12px 34px rgba(10, 42, 107, 0.10);
+}
+
+/* Ligne coucher de soleil sous la navbar */
+.dashboard-header::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px 0;
+  height: 3px;
+  background: linear-gradient(90deg, var(--geo-sky), var(--geo-blue), var(--geo-sunset), var(--geo-sunset-2));
+}
+
+/* ---------- Marque ---------- */
+.dashboard-brand {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.dashboard-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 15px;
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--geo-sky), var(--geo-blue) 60%, var(--geo-blue-dark));
+  box-shadow: 0 14px 28px rgba(11, 79, 216, 0.34);
+}
+
+.dashboard-brand-text {
+  display: flex;
+  flex-direction: column;
+  line-height: 1.12;
+}
+
+.dashboard-brand-text strong {
+  color: var(--geo-navy);
+  font-size: 1.34rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.dashboard-brand-text small {
+  color: var(--geo-text);
+  font-size: 0.8rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+/* ---------- Liens ---------- */
+.dashboard-nav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: nowrap;
+  min-width: 0;
+  margin-left: auto;
+}
+
+.dashboard-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  padding: 0 15px;
+  border-radius: 999px;
+  white-space: nowrap;
+  color: var(--geo-text);
+  font-size: 0.97rem;
+  font-weight: 700;
+  text-decoration: none;
+  transition: color 0.22s ease, background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dashboard-link:hover {
+  color: var(--geo-navy);
+  background: rgba(11, 79, 216, 0.08);
+  transform: translateY(-1px);
+}
+
+/* Page actuelle */
+.dashboard-link--active {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--geo-sky), var(--geo-blue) 60%, var(--geo-blue-dark));
+  box-shadow: 0 12px 26px rgba(11, 79, 216, 0.34);
+}
+
+.dashboard-link--active:hover {
+  color: #ffffff;
+  background: linear-gradient(135deg, var(--geo-sky), var(--geo-blue) 60%, var(--geo-blue-dark));
+  filter: brightness(1.06);
+}
+
+.dashboard-link:focus-visible,
+.dashboard-logout:focus-visible {
+  outline: 3px solid rgba(47, 123, 255, 0.55);
+  outline-offset: 3px;
+}
+
+/* ---------- Déconnexion ---------- */
+.dashboard-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  height: 46px;
+  margin-left: 4px;
+  padding: 0 15px;
+  white-space: nowrap;
+  border: 1.5px solid rgba(225, 29, 72, 0.35);
+  border-radius: 999px;
+  cursor: pointer;
+  color: #c81e3a;
+  background: rgba(255, 241, 242, 0.75);
+  font-family: inherit;
+  font-size: 0.97rem;
+  font-weight: 700;
+  transition: color 0.22s ease, background 0.22s ease, transform 0.22s ease, box-shadow 0.22s ease;
+}
+
+.dashboard-logout:hover {
+  color: #ffffff;
+  border-color: transparent;
+  background: linear-gradient(135deg, var(--geo-sunset), var(--geo-sunset-2));
+  box-shadow: 0 14px 30px rgba(225, 29, 72, 0.36);
+  transform: translateY(-1px);
+}
+
+.dashboard-logout:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* ---------- Contenu ---------- */
+.dashboard-content {
+  min-height: calc(100dvh - 76px);
+}
+
+/* La page Sites garde son fond image, sans double hauteur */
+.dashboard-content > .sites-page {
+  min-height: calc(100dvh - 76px);
+}
+
+@media (max-width: 1120px) {
+  .dashboard-link,
+  .dashboard-logout {
+    padding: 0 12px;
+    font-size: 0.9rem;
+  }
+
+  .dashboard-brand-text small {
+    display: none;
+  }
+}
+
+/* ---------- Mobile ---------- */
+@media (max-width: 860px) {
+  .dashboard-header {
+    padding: 12px 16px;
+    gap: 14px;
+  }
+
+  .dashboard-nav {
+    width: 100%;
+    overflow-x: auto;
+    flex-wrap: nowrap;
+    padding-bottom: 4px;
+    scrollbar-width: none;
+  }
+
+  .dashboard-nav::-webkit-scrollbar {
+    display: none;
+  }
+
+  .dashboard-link,
+  .dashboard-logout {
+    flex: 0 0 auto;
+    height: 42px;
+    padding: 0 15px;
+    font-size: 0.92rem;
+  }
+
+  .dashboard-logout {
+    margin-left: 2px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dashboard-link,
+  .dashboard-logout {
+    transition: none;
+  }
+}
