@@ -5,12 +5,13 @@ import L from "leaflet";
 import markerIcon from "leaflet/dist/images/marker-icon.png";
 import markerIcon2x from "leaflet/dist/images/marker-icon-2x.png";
 import markerShadow from "leaflet/dist/images/marker-shadow.png";
-
+// delete url presedant de icon
 delete L.Icon.Default.prototype._getIconUrl;
+// la configuration de l'affichage de icon marker
 L.Icon.Default.mergeOptions({
   iconUrl: markerIcon,
   iconRetinaUrl: markerIcon2x,
-  shadowUrl: markerShadow,
+  shadowUrl: markerShadow,  
 });
 
 const DEFAULT_POSITION = [31.7917, -7.0926];
@@ -24,7 +25,6 @@ function MapClickHandler({ setPosition }) {
       });
     },
   });
-
   return null;
 }
 
@@ -33,6 +33,8 @@ function RecenterMap({ position }) {
 
   useEffect(() => {
     if (position) {
+      //map.flyTo([position.lat, position.lng] => configuration de l'annimation de map
+        // Math.max(map.getZoom(), 13)) => pour zoom de map apres un click sur une location
       map.flyTo([position.lat, position.lng], Math.max(map.getZoom(), 13));
     }
   }, [position, map]);
@@ -70,18 +72,15 @@ export default function LocationPicker({ position, setPosition }) {
 
         <MapClickHandler setPosition={setPosition} />
         <RecenterMap position={position} />
-
         {position && (
           <Marker
-            position={[position.lat, position.lng]}
+            position={[position.lat, position.lng]} 
             draggable={true}
             eventHandlers={{ dragend: handleDragEnd }}
           />
         )}
       </MapContainer>
-
       <p>Cliquez sur la carte pour choisir la position du site.</p>
-
       {position && (
         <p>
           Latitude : {position.lat.toFixed(6)}
