@@ -1,0 +1,111 @@
+/* GeoFix — TechnicianLayout.css : navbar technicien, même identité que l'espace client */
+@import url("https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap");
+
+.technician-layout {
+  min-height: 100vh;
+  font-family: "Plus Jakarta Sans", system-ui, sans-serif;
+  color: #0a2a6b;
+  background: #fffaf5;
+}
+.technician-layout * { box-sizing: border-box; }
+
+.technician-navbar {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  width: 100%;
+  padding: 12px clamp(14px, 3vw, 36px);
+  background: linear-gradient(90deg, rgba(255,255,255,.96), rgba(255,247,237,.94), rgba(255,241,242,.92));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 10px 30px rgba(10,42,107,.10);
+}
+.technician-navbar::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background: linear-gradient(90deg, #2f7bff, #f97316, #e11d48);
+}
+
+.technician-brand { display: flex; align-items: center; gap: 11px; flex: none; }
+.technician-brand-icon {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  color: #fff;
+  background: linear-gradient(135deg, #0b4fd8, #2f7bff);
+  box-shadow: 0 10px 22px rgba(11,79,216,.28);
+}
+.technician-brand-text { display: flex; flex-direction: column; line-height: 1.1; }
+.technician-brand-text strong { font-size: 1.22rem; font-weight: 800; color: #0a2a6b; }
+.technician-brand-text small {
+  font-size: .68rem;
+  font-weight: 800;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  color: #64748b;
+}
+
+.technician-nav {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+.technician-nav::-webkit-scrollbar { display: none; }
+
+.technician-link,
+.technician-logout {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex: none;
+  padding: 10px 16px;
+  border-radius: 999px;
+  font: inherit;
+  font-size: .94rem;
+  font-weight: 700;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: transform .18s, background .18s, color .18s, box-shadow .18s;
+}
+.technician-link { color: #40557a; background: transparent; }
+.technician-link:hover { color: #0b4fd8; background: #eef4ff; transform: translateY(-1px); }
+.technician-link--active {
+  color: #fff;
+  background: linear-gradient(135deg, #0b4fd8, #2f7bff);
+  box-shadow: 0 10px 22px rgba(11,79,216,.28);
+}
+.technician-link--active:hover { color: #fff; background: linear-gradient(135deg, #0b4fd8, #2f7bff); }
+
+.technician-logout {
+  border: 1.5px solid #fecdd3;
+  background: #fff;
+  color: #e11d48;
+  cursor: pointer;
+}
+.technician-logout:hover {
+  background: #fff1f2;
+  transform: translateY(-1px);
+  box-shadow: 0 10px 22px rgba(225,29,72,.16);
+}
+
+.technician-main { min-height: calc(100vh - 70px); }
+
+@media (max-width: 900px) {
+  .technician-navbar { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .technician-nav { width: 100%; padding-bottom: 2px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .technician-link, .technician-logout { transition: none; }
+}
